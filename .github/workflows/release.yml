@@ -1,0 +1,22 @@
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: pip install pygame-ce==2.5.8 pyinstaller
+      - run: python EXPLAIN/test_sprig.py
+      - run: python tools/build_release.py
+      - name: Publish
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ../Sprig-release/*.zip --title "Sprig ${GITHUB_REF_NAME#v}" --notes "Windows - unzip and open Sprig.exe. Mac - needs Python 3, unzip and open Play Sprig.command."
