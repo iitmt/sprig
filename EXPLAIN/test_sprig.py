@@ -9,7 +9,7 @@ os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 from EXPLAIN import logic, save
 from GAME.art import shade
-from GAME.audio import midi_to_hz
+from GAME.audio import RATE, make_wind
 from GAME.level import Level
 
 TEST_FOLDER = ROOT / "EXPLAIN" / "test_files"
@@ -159,10 +159,10 @@ def test_level():
         pass
 
 
-def test_midi_to_hz():
-    assert midi_to_hz(69) == 440.0
-    assert round(midi_to_hz(81)) == 880
-    assert gives_value_error(midi_to_hz, "x")
+def test_make_wind():
+    assert len(make_wind(1)) == RATE
+    assert len(make_wind(0.1)) == 2205
+    assert gives_value_error(make_wind, 0)
 
 
 def test_shade():
@@ -179,7 +179,7 @@ def test_shade():
 ALL_TESTS = [test_check_nickname, test_count_stars, test_make_score_line,
              test_parse_score_line, test_load_and_add_scores, test_best_run,
              test_format_time, test_record_level, test_level,
-             test_midi_to_hz, test_shade]
+             test_make_wind, test_shade]
 
 
 def main():

@@ -14,8 +14,6 @@ from .ui import Button, ButtonList, blit_center, panel, text
 
 
 class Scene:
-    music = "menu"
-
     def __init__(self, app):
         self.app = app
         self.audio = app.audio
@@ -314,7 +312,7 @@ def change_volume(volume, step, enter):
 
 
 class SettingsScene(Scene):
-    ROWS = ["Nickname", "Fullscreen", "Music", "Sound FX", "Screen Shake", "Show FPS", "Reset Progress", "Back"]
+    ROWS = ["Nickname", "Fullscreen", "Wind", "Sound FX", "Screen Shake", "Show FPS", "Reset Progress", "Back"]
 
     def __init__(self, app, back, overlay_of=None):
         super().__init__(app)
@@ -324,8 +322,6 @@ class SettingsScene(Scene):
         self.confirm = False
         self.flash = 0.0
         self.row_rects = []
-        if overlay_of:
-            self.music = overlay_of.music
 
     def value(self, name):
         s = self.app.data["settings"]
@@ -335,7 +331,7 @@ class SettingsScene(Scene):
             return self.app.data["nickname"]
         if name == "Fullscreen":
             return on_off(s["fullscreen"])
-        if name == "Music":
+        if name == "Wind":
             return s["music"]
         if name == "Sound FX":
             return s["sfx"]
@@ -356,7 +352,7 @@ class SettingsScene(Scene):
             return
         if name == "Fullscreen":
             app.set_fullscreen(not s["fullscreen"])
-        elif name == "Music":
+        elif name == "Wind":
             s["music"] = change_volume(s["music"], step, enter)
             app.audio.apply_volume()
         elif name == "Sound FX":
@@ -419,7 +415,7 @@ class SettingsScene(Scene):
                 if r.collidepoint(e.pos):
                     self.index = i
                     name = self.ROWS[i]
-                    if name in ("Music", "Sound FX"):
+                    if name in ("Wind", "Sound FX"):
                         if e.pos[0] < r.centerx + 60:
                             self.change(name, -1, False)
                         else:
@@ -463,7 +459,7 @@ class SettingsScene(Scene):
                 surf.blit(text(f.small, name, color, None), (r.left + 16, r.centery - 13))
 
             v = self.value(name)
-            if name in ("Music", "Sound FX"):
+            if name in ("Wind", "Sound FX"):
                 for k in range(10):
                     bar = pygame.Rect(r.right - 230 + k * 21, r.centery - 10, 16, 20)
                     pygame.draw.rect(surf, INK, bar.inflate(4, 4), border_radius=4)
@@ -488,8 +484,6 @@ class SettingsScene(Scene):
 
 
 class PlayScene(Scene):
-    music = "level"
-
     def __init__(self, app, index):
         super().__init__(app)
         self.index = index

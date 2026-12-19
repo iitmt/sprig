@@ -7,12 +7,6 @@ import pygame
 RATE = 22050
 
 
-def midi_to_hz(n):
-    if type(n) != int and type(n) != float:
-        raise ValueError("note must be a number")
-    return 440.0 * 2 ** ((n - 69) / 12)
-
-
 def make_sound(notes, volume):
     samples = array("h")
     for freq, seconds in notes:
@@ -28,40 +22,30 @@ def make_sound(notes, volume):
     return pygame.mixer.Sound(buffer=samples)
 
 
-def make_music(melody, step):
-    note_length = int(RATE * step)
-    total = note_length * len(melody)
-    mix = [0.0] * total
-
-    for index in range(len(melody)):
-        note = melody[index]
-        if note == 0:
-            continue
-        freq = midi_to_hz(note)
-        start = index * note_length
-        length = note_length * 2
-        for i in range(length):
-            if start + i >= total:
-                break
-            fade_in = min(1, i / 200)
-            fade_out = (1 - i / length) ** 2
-            mix[start + i] += math.sin(2 * math.pi * freq * i / RATE) * fade_in * fade_out * 0.3
+def make_wind(seconds):
+    if seconds <= 0:
+        raise ValueError("seconds must be more than 0")
+    total = int(RATE * seconds)
+    blend = total // 4
+    noise = []
+    low = 0
+    soft = 0
+    for i in range(total + blend):
+        low = low + (random.uniform(-1, 1) - low) * 0.1
+        soft = soft + (low - soft) * 0.1
+        noise.append(soft)
 
     samples = array("h")
-    for value in mix:
+    for i in range(total):
+        value = noise[i]
+        if i < blend:
+            k = i / blend
+            value = value * math.sqrt(k) + noise[total + i] * math.sqrt(1 - k)
+        turn = 2 * math.pi * i / total
+        strength = 0.6 + 0.25 * math.sin(turn * 2) + 0.15 * math.sin(turn * 5)
+        value = max(-1, min(1, value * strength * 2.5))
         samples.append(int(value * 32767))
-    return pygame.mixer.Sound(buffer=samples)
-
-
-MENU_MELODY = [72, 0, 76, 0, 79, 0, 76, 0,   74, 0, 79, 0, 83, 0, 79, 0,
-               76, 0, 72, 0, 69, 0, 72, 0,   77, 0, 76, 0, 74, 0, 0, 0,
-               72, 0, 76, 0, 79, 0, 84, 0,   83, 0, 79, 0, 74, 0, 79, 0,
-               81, 0, 79, 0, 76, 0, 74, 0,   72, 0, 0, 0, 0, 0, 0, 0]
-
-LEVEL_MELODY = [72, 0, 76, 79, 0, 0, 76, 0,   81, 0, 79, 0, 76, 0, 0, 0,
-                77, 0, 81, 0, 79, 77, 76, 0,  74, 0, 79, 0, 0, 0, 0, 0,
-                72, 0, 76, 79, 0, 0, 84, 0,   81, 0, 79, 0, 76, 0, 0, 0,
-                77, 0, 76, 0, 74, 0, 79, 0,   72, 0, 0, 0, 0, 0, 0, 0]
+    return samples
 
 
 class Audio:
@@ -69,13 +53,11 @@ class Audio:
         self.settings = settings
         self.ok = False
         self.sfx = {}
-        self.tunes = {}
-        self.current = None
         try:
             pygame.mixer.init(RATE, -16, 1, 512)
             pygame.mixer.set_num_channels(16)
             pygame.mixer.set_reserved(1)
-            self.music_channel = pygame.mixer.Channel(0)
+            self.wind_channel = pygame.mixer.Channel(0)
             self.ok = True
         except pygame.error:
             return
@@ -93,7 +75,8 @@ class Audio:
         self.sfx["select"] = make_sound([(784, 0.06)], 0.1)
         self.sfx["move"] = make_sound([(600, 0.03)], 0.05)
 
-        self.tunes["menu"] = make_music(MENU_MELODY, 0.30)
+        wind = pygame.mixer.Sound(buffer=make_wind(20))
+        self.wind_channel.play(wind, loops=-1, fade_ms=2000)
         self.apply_volume()
 
     def apply_volume(self):
@@ -101,17 +84,8 @@ class Audio:
             return
         for sound in self.sfx.values():
             sound.set_volume(self.settings["sfx"] / 10)
-        self.music_channel.set_volume(self.settings["music"] / 10 * 0.3)
+        self.wind_channel.set_volume(self.settings["music"] / 10 * 0.6)
 
     def play(self, name):
         if self.ok and name in self.sfx:
             self.sfx[name].play()
-
-    def music(self, name):
-        if not self.ok or self.current == name:
-            return
-        if name not in self.tunes:
-            self.tunes[name] = make_music(LEVEL_MELODY, 0.22)
-        self.current = name
-        self.music_channel.play(self.tunes[name], loops=-1, fade_ms=800)
-        self.apply_volume()

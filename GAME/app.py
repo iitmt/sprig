@@ -28,7 +28,6 @@ class App:
         self.next_scene = None
         self.fade = 1.0
         self.fading_out = False
-        self.audio.music("menu")
 
     def _open_window(self, fullscreen):
         flags = pygame.SCALED
@@ -51,7 +50,6 @@ class App:
             self.fading_out = True
         else:
             self.scene = scene
-            self.audio.music(scene.music)
 
     def quit(self):
         save.save(self.data)
@@ -88,7 +86,6 @@ class App:
                     self.scene = self.next_scene
                     self.next_scene = None
                     self.fading_out = False
-                    self.audio.music(self.scene.music)
             else:
                 self.fade = max(0.0, self.fade - self.dt * 3)
 
