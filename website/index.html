@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sprig: Hills of Dawn</title>
+  <link rel="icon" href="img/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a class="brand" href="#top"><img src="img/favicon.png" alt=""><span>SPRIG</span></a>
+  <ul>
+    <li><a class="link" href="#story">Story</a></li>
+    <li><a class="link" href="#characters">Characters</a></li>
+    <li><a class="link" href="#features">Features</a></li>
+    <li><a class="link" href="#levels">Levels</a></li>
+    <li><a class="link" href="#play">Play</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top">
+  <img class="cloud" src="img/cloud.png" alt="" style="top:12%;width:220px;animation-duration:70s;animation-delay:-20s">
+  <img class="cloud" src="img/cloud.png" alt="" style="top:26%;width:150px;animation-duration:95s;animation-delay:-60s">
+  <img class="cloud" src="img/cloud.png" alt="" style="top:6%;width:180px;animation-duration:110s;animation-delay:-5s">
+  <div class="hills far"></div>
+  <div class="hills near"></div>
+  <img class="hero-tree" src="img/tree.png" alt="">
+  <img class="hero-flag" src="img/flag.png" alt="">
+  <img class="hero-sprig" src="img/sprig-jump.png" alt="Sprig">
+  <img class="hero-gloop" src="img/gloop.png" alt="Gloop">
+  <img class="hero-buzz" src="img/buzz.png" alt="Buzz">
+  <div class="ground"></div>
+
+  <img class="logo" src="img/logo.png" alt="Sprig: Hills of Dawn">
+  <p class="tag">A small platformer about a sprout who wants the sun back.</p>
+  <div class="actions">
+    <a class="btn gold" href="#play"><img src="img/coin.png" alt="">Play Now</a>
+    <a class="btn" href="#story">The story</a>
+  </div>
+</header>
+
+<section class="block" id="story">
+  <div class="wrap">
+    <h2 class="display reveal">The Story</h2>
+    <div class="paper story reveal">
+      <div>
+        <p>One evening the sun went down behind the hills and just didn't come back up.</p>
+        <p>Sprig is pretty sure the golden seeds lying around the hills have something to do with it. Nobody else wants to go look, so he grabs his scarf and goes.</p>
+        <p>The slimes and the bees are not happy about it.</p>
+      </div>
+      <img class="shot" src="img/shot-level1.png" alt="Sunny Meadow screenshot">
+    </div>
+  </div>
+</section>
+
+<section class="block soil" id="characters">
+  <div class="wrap">
+    <h2 class="display reveal">Characters</h2>
+    <div class="cards">
+      <div class="paper card reveal">
+        <div class="pic"><img src="img/sprig.png" alt="Sprig"></div>
+        <h3>Sprig</h3><span class="role">Hero</span>
+        <p>Small, stubborn, jumps higher than you'd expect. The scarf was a gift.</p>
+      </div>
+      <div class="paper card enemy reveal">
+        <div class="pic"><img src="img/gloop.png" alt="Gloop"></div>
+        <h3>Gloop</h3><span class="role">Slime</span>
+        <p>Walks back and forth all day. Jump on it.</p>
+      </div>
+      <div class="paper card enemy reveal">
+        <div class="pic"><img src="img/buzz.png" alt="Buzz"></div>
+        <h3>Buzz</h3><span class="role">Bee</span>
+        <p>Flies in loops and gets in the way. Also jump on it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="features">
+  <div class="wrap">
+    <h2 class="display reveal">What's in it</h2>
+    <div class="paper features reveal">
+      <div class="feature"><img src="img/coin.png" alt=""><div><b>Sun-seeds</b><span>Pick up coins, hit boxes from below for more.</span></div></div>
+      <div class="feature"><img src="img/heart.png" alt=""><div><b>3 Hearts</b><span>Three hits and you're out. Hearts heal you.</span></div></div>
+      <div class="feature"><img src="img/star.png" alt=""><div><b>3 Stars</b><span>One for finishing, one for all coins, one for no hits.</span></div></div>
+      <div class="feature"><img src="img/checkpoint.png" alt=""><div><b>Checkpoints</b><span>Walk past a lantern and you'll restart there.</span></div></div>
+      <div class="feature"><img src="img/box.png" alt=""><div><b>Bricks</b><span>Some of them break. Try your head.</span></div></div>
+      <div class="feature"><img src="img/flag.png" alt=""><div><b>Saves</b><span>Stars and best times are kept between games.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="block soil" id="levels">
+  <div class="wrap">
+    <h2 class="display reveal">The Levels</h2>
+    <div class="levels">
+      <div class="paper level reveal"><img src="img/shot-level1.png" alt=""><h3>1. Sunny Meadow</h3><p>The easy one. Learn to jump.</p><span class="badge">Easy</span></div>
+      <div class="paper level reveal"><img src="img/shot-level2.png" alt=""><h3>2. Rocky Ridge</h3><p>Bees show up, and there are a lot of spikes.</p><span class="badge">Medium</span></div>
+      <div class="paper level reveal"><img src="img/shot-level3.png" alt=""><h3>3. Sky Steps</h3><p>Lifts, gaps, and more lifts. Good luck with 3 stars.</p><span class="badge">Hard</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="controls">
+  <div class="wrap">
+    <h2 class="display reveal">Controls</h2>
+    <div class="paper controls reveal">
+      <div><span class="key">&larr;</span><span class="key">&rarr;</span><span class="key">A</span><span class="key">D</span><span class="label">Move</span></div>
+      <div><span class="key">Space</span><span class="key">W</span><span class="key">&uarr;</span><span class="label">Jump (hold for higher)</span></div>
+      <div><span class="key">Esc</span><span class="key">P</span><span class="label">Pause</span></div>
+      <div><span class="key">F11</span><span class="label">Fullscreen</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="block soil" id="play">
+  <div class="wrap">
+    <h2 class="display reveal">Download &amp; run</h2>
+    <div class="paper reveal">
+      <div class="actions downloads">
+        <a class="btn gold" href="https://github.com/iitmt/sprig/releases/latest/download/Sprig-Windows.zip">Windows</a>
+        <a class="btn gold" href="https://github.com/iitmt/sprig/releases/latest/download/Sprig-Mac.zip">Mac</a>
+        <a class="btn" href="https://github.com/iitmt/sprig">Code</a>
+      </div>
+      <div class="steps">
+        <div class="step"><div><b>Windows:</b> unzip it and open <code>Sprig.exe</code>. If a blue window shows up, pick More info, then Run anyway.</div></div>
+        <div class="step"><div><b>Mac:</b> install <b>Python 3</b> from python.org, unzip, then double-click <code>Play Sprig.command</code>. If it gets blocked, allow it in System Settings, Privacy &amp; Security.</div></div>
+        <div class="step"><div><span class="key">F11</span> for fullscreen.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="note"><img src="img/sprig.png" alt=""> <b>Sprig: Hills of Dawn</b> v1.0<br>Made by <b>Tameem</b>, <b>Turki</b> &amp; <b>Saud</b></div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

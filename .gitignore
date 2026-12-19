@@ -1,0 +1,5 @@
+__pycache__/
+data/
+docs/
+EXPLAIN/test_files/
+EXPLAIN/test_report.txt
